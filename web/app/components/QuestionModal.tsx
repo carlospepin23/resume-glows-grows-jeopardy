@@ -237,7 +237,8 @@ export default function QuestionModal({ question, category, teams, onAward, onSk
           </div>
         )}
 
-        {/* Timer */}
+        {/* Timer — hidden on MC once any team has selected an answer */}
+        {!(isMC && teamAnswers.some((a) => a !== null)) && (
         <div className="px-6 pb-4 flex items-center gap-4">
           <div className="flex items-center gap-2">
             <Timer size={16} style={{ color: timerColor }} />
@@ -267,6 +268,7 @@ export default function QuestionModal({ question, category, teams, onAward, onSk
             </button>
           )}
         </div>
+        )}
 
         {/* Award Points (open-ended only) */}
         {!isMC && (
@@ -290,15 +292,17 @@ export default function QuestionModal({ question, category, teams, onAward, onSk
           </div>
         )}
 
-        {/* Footer */}
-        <div className="px-6 pb-6">
-          <button
-            onClick={onSkip}
-            className="w-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 py-2.5 rounded-xl text-sm transition-colors"
-          >
-            Skip / No Winner
-          </button>
-        </div>
+        {/* Footer — skip only for open-ended */}
+        {!isMC && (
+          <div className="px-6 pb-6">
+            <button
+              onClick={onSkip}
+              className="w-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 py-2.5 rounded-xl text-sm transition-colors"
+            >
+              Skip / No Winner
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
