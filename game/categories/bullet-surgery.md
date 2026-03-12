@@ -1,70 +1,60 @@
 # Category: Bullet Surgery
 
+Timer: **60 seconds per question**
+
 All rewrites must follow the formula: **Action Verb + Technology + Impact**
 
+The 100 and 200 point questions focus on fixing the verb first.
+The 300 and 400 point questions require a full rebuild.
+
 ---
 
-## 100 pts
+## 100 pts — Verb Swap
 
 **Weak bullet:**
 ```
-Worked on a website.
+Made a login page using HTML and CSS.
 ```
 
-**Challenge:** Rewrite it. Your bullet must include:
-- A strong action verb (not "worked on")
-- A technology or framework
-- What the website did or who it helped
+**Challenge:** "Made" is a weak verb — too generic.
+Replace it with a stronger, more precise verb and rewrite the full bullet.
+Bonus: add what the login page was for.
 
 ---
 
-## 200 pts
+## 200 pts — Kill "Helped"
 
 **Weak bullet:**
 ```
-Helped build a mobile app.
+Helped build a mobile app for a client.
 ```
 
-**Challenge:** Rewrite it. "Helped" is not an action verb.
-Your bullet must show what YOU specifically contributed, what tech was used, and who the app was for.
+**Challenge:** "Helped" hides your contribution — it makes you sound like a bystander.
+Rewrite this bullet so it shows **your specific role** in building the app.
+Include the technology and what the app did.
 
 ---
 
-## 300 pts
+## 300 pts — Full Rebuild
 
 **Weak bullet:**
 ```
 Did backend development.
 ```
 
-**Challenge:** Rewrite it using a specific backend technology (Node.js, Django, FastAPI, Spring — your choice).
-Include what the backend did and why it mattered.
+**Challenge:** This bullet tells a recruiter nothing.
+Rebuild it from scratch using a real backend technology of your choice.
+Your rewrite must include what the backend did and why it mattered.
 
 ---
 
-## 400 pts — Daily Double ⚡
+## 400 pts — Three Problems
 
 **Weak bullet:**
 ```
 Worked on a project with a team.
 ```
 
-**Challenge:** This bullet has three problems: weak verb, no tech, no individual contribution.
+**Challenge:** This bullet has three problems: weak verb, no technology, no individual contribution visible.
 Rewrite it so all three problems are fixed.
 Bonus: include team size.
-
----
-
-## 500 pts
-
-**Weak bullet:**
-```
-Used Python.
-```
-
-**Challenge:** This is the weakest possible bullet. Rebuild it from scratch.
-Your rewrite must include:
-- A specific action verb
-- What Python was used for (library, tool, or domain)
-- A measurable or meaningful result
-- Context (what kind of project or role)

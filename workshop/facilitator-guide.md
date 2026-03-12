@@ -2,43 +2,38 @@
 
 ## Overview
 
-This is a hands-on, game-based workshop for 5–8 students.
-Run time: ~55 minutes.
+A game-based workshop for 5–8 students.
+Run time: **45–55 minutes.**
 
-Students play Jeopardy using resume feedback skills, then spend 10 minutes
-applying what they practiced to their own resumes.
+Students compete in teams using real resume feedback skills.
+The game ends with every student applying one improvement to their own resume.
 
 ---
 
 ## Before the Session
 
-- [ ] Decide on teams (see Teams section below)
-- [ ] Have `board.md` open and visible (project on screen or share screen)
-- [ ] Have `answer-key.md` open privately for your reference
-- [ ] Have `scoring-sheet.md` ready to track points
-- [ ] Confirm students have their resumes open
+- [ ] Open `board.md` on your screen (project or share screen)
+- [ ] Open `answer-key.md` privately for reference
+- [ ] Have a timer ready — 60 seconds, every question
+- [ ] Confirm students have their resumes open before you start
+- [ ] Decide teams in advance (see Teams section)
 
 ---
 
 ## Teams
 
-**Recommended: 2–3 teams**
+**Recommended: 2 teams**
 
 | Students | Teams |
 |---|---|
 | 5 | 2 teams (3 + 2) |
-| 6 | 2 teams (3 + 3) or 3 teams (2 + 2 + 2) |
+| 6 | 2 teams (3 + 3) |
 | 7 | 2 teams (4 + 3) |
-| 8 | 2 teams (4 + 4) or 3 teams (3 + 3 + 2) |
+| 8 | 2 teams (4 + 4) |
 
-**Why teams, not individuals?**
-- Reduces anxiety — no one is alone
-- Teams discuss before answering = deeper thinking
-- Easier to manage with a small group
-- Friendly competition keeps energy high
+If 8+ students, 3 teams of 2–3 works. But 2 teams keeps the competition simpler and the energy higher.
 
-**How to assign teams**: Mix skill levels. Don't let close friend groups self-select
-into the same team — they'll be less competitive.
+**Tip:** Mix skill levels. Don't let close friend groups self-select into the same team.
 
 ---
 
@@ -46,24 +41,28 @@ into the same team — they'll be less competitive.
 
 | Time | Activity |
 |---|---|
-| 5 min | Intro + Team Setup |
-| 35 min | Jeopardy Game |
-| 10 min | Apply It: Fix YOUR Resume |
-| 5 min | Share Out + Closing |
+| 3 min | Setup + Teams |
+| 4 min | Demo Round |
+| 28 min | Jeopardy Game (16 questions) |
+| 8 min | Final Round (own resume) |
+| 3 min | Share Out + Closing |
+| **46 min** | **Total** |
+
+If the game runs faster than expected, pull questions from `/materials/weak-bullets-bank.md` as bonus rounds.
 
 ---
 
-## Activity 1 — Intro + Team Setup (5 min)
+## Activity 1 — Setup + Teams (3 min)
 
-1. Assign teams. Name them (Team A/B, or let them pick a name).
-2. Explain the format briefly:
+1. Assign teams. Let them pick a team name (30 seconds max — keep it moving).
+2. Explain the format in one breath:
 
-> "We're playing Jeopardy — but instead of trivia, every question is a resume challenge.
-> You'll rewrite bullets, spot problems, give feedback. Your team earns points for
-> good answers. At the end we'll apply one thing you learned to your own resume."
+> "We're playing Jeopardy with resume challenges. Your team earns points by rewriting
+> weak bullets, spotting resume problems, and giving real feedback. 60 seconds per question.
+> At the end, you'll apply one thing you practiced to your own resume. Let's go."
 
-3. Show the board (board.md). Walk through the 5 categories quickly.
-4. Remind them of the core formula:
+3. Show the board. Name the 4 categories briefly.
+4. Write the formula on the board or paste it in chat:
 
 ```
 Action Verb + Technology + Impact
@@ -71,80 +70,97 @@ Action Verb + Technology + Impact
 
 ---
 
-## Activity 2 — Jeopardy Game (35 min)
+## Activity 2 — Demo Round (4 min)
+
+Before the game starts, do **one example question together** as a group — no points, no teams.
+
+Use this question:
+
+> **Weak bullet:** "Worked on a website."
+> Rewrite it using: Action Verb + Technology + Impact.
+
+Give them 30 seconds. Then reveal a strong version:
+
+> "Developed a responsive portfolio website using React and Tailwind CSS to
+> showcase personal projects to potential employers."
+
+Point out: action verb (Developed), technology (React + Tailwind), impact (purpose and audience).
+
+Now they know exactly what's expected. Start the game.
+
+---
+
+## Activity 3 — Jeopardy Game (28 min)
 
 ### How a round works
 
-1. Team picks a category and point value.
-2. You read the challenge aloud.
-3. Teams have 60 seconds (adjust per difficulty — see below) to write their answer.
-   - In-person: write on paper or whiteboard
-   - Remote: type in a private channel or DM you first, then reveal
-4. Teams reveal answers simultaneously.
-5. You judge using `answer-key.md`. Award points.
-6. Next team picks.
-
-### Timers by point value
-
-| Points | Time |
-|---|---|
-| 100 | 30 seconds |
-| 200 | 45 seconds |
-| 300 | 60 seconds |
-| 400 | 75 seconds |
-| 500 | 90 seconds |
+1. The team that won the last question picks next. (First round: flip a coin or let both teams submit simultaneously — first to write wins the pick.)
+2. Team picks a category and point value.
+3. You read the challenge aloud.
+4. Both teams write their answer simultaneously — **60 seconds**.
+   - In-person: paper or whiteboard
+   - Remote: DM you their answer, then you reveal both at the same time
+5. Teams reveal simultaneously.
+6. You judge using the answer key. Award points.
+7. Next team picks.
 
 ### Judging tips
 
-- **Bullet Surgery & Action Verbs**: Must include Action + Tech + Impact to earn full points.
-  Partial credit if 2 of 3 are present.
-- **Glow or Grow?**: Both teams can earn points if both are correct.
-  It's not always zero-sum.
-- **Resume Detective**: Partial credit for identifying some problems.
-- **Recruiter's Eye**: Look for specificity and reasoning, not just the right answer.
+- **Bullet Surgery**: Must have Action + Tech + Impact for full points. Partial credit for 2 of 3.
+- **Glow or Grow?**: Both teams can earn points if both are correct. It's not always zero-sum.
+- **Resume Detective**: Award points per valid problem found. Be generous with partial credit.
+- **Recruiter's Eye**: Look for specificity and reasoning. A team that explains *why* something is a problem earns more than a team that just names it.
 
-### Daily Double
+### Keep energy up
 
-Include one hidden Daily Double on the board (e.g., Bullet Surgery 400).
-When picked, the team bets between 100 and their current score before seeing the challenge.
+- Call out strong answers. "That verb is perfect — that's exactly what a recruiter wants to see."
+- Call out weak verbs by name. Make "Worked on" the villain of the workshop.
+- If a team's answer is close but not quite right, push them: "What technology? Name it." — then award partial credit.
+
+### Timing
+
+28 minutes / 16 questions = ~1 min 45 sec per question including reading, writing, and judging.
+This is tight but doable. Skip extended discussion — move fast. The learning happens in doing, not debating.
+
+If teams finish the board early, pull from the Weak Bullets Bank for bonus rounds.
 
 ---
 
-## Activity 3 — Apply It: Fix YOUR Resume (10 min)
+## Activity 4 — Final Round (8 min)
+
+When the board is cleared or ~8 minutes remain, call Final Round.
 
 Say:
 
-> "You just practiced all of this on example resumes. Now open your own.
-> Pick ONE thing you would change based on what you practiced today.
-> You have 10 minutes. Make the change right now."
+> "Close everything. Open your resume. Find your weakest bullet — the one you're least
+> proud of. You have 90 seconds to rewrite it using Action Verb + Technology + Impact. Go."
 
-After 10 minutes, ask each student:
+After 90 seconds:
 
-> "What did you change? Show us the Before and After."
+> "Write your Before → After in the chat right now."
 
-Each student shares their one Before → After. Keep it fast (30 seconds each).
+Each student posts their Before and After. You read them aloud and award up to 300 bonus points per team based on the improvement (see answer key rubric).
+
+This is the moment where everything they practiced in the game becomes personal.
 
 ---
 
-## Activity 4 — Share Out + Closing (5 min)
+## Activity 5 — Share Out + Closing (3 min)
 
 Announce the winning team.
 
 Close with:
 
-> "A strong resume bullet = Action Verb + Technology + Impact.
-> Now you know how to write them, spot weak ones, and give feedback that
-> actually helps. Use this every time you update your resume."
+> "You now know how to write a strong resume bullet, how to spot a weak one, and how to
+> give feedback that actually helps. Every time you update your resume — use the formula.
+> Action Verb. Technology. Impact."
 
-Optional: ask students to save one rewritten bullet from the game to keep.
+Optional: Ask one student to say the formula out loud before you close.
 
 ---
 
 ## Facilitator Notes
 
-- If a team's answer is close but not perfect, ask them to improve it before awarding
-  partial points. This keeps learning active.
-- If teams finish the board with time left, use the Weak Bullets Bank in
-  `/materials/weak-bullets-bank.md` for bonus rounds.
-- Energy is everything. Celebrate good answers. Tease weak verbs.
-  Make "Worked on a project" the villain of the workshop.
+- If a student's resume doesn't have technical bullets yet (very early in program), tell them to pick a class project and write a bullet for it.
+- Energy is the facilitator's job. The game content is already there — your job is pace and enthusiasm.
+- If teams are uneven in skill, adjust by asking the stronger team to explain their reasoning instead of just giving their answer.

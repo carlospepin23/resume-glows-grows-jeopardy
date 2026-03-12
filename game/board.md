@@ -2,50 +2,68 @@
 
 ## Categories
 
-| Points | Glow or Grow? | Bullet Surgery | Resume Detective | Recruiter's Eye | Action Verbs |
-|--------|--------------|----------------|-----------------|-----------------|--------------|
-| 100    | [G&G-100]    | [BS-100]       | [RD-100]        | [RE-100]        | [AV-100]     |
-| 200    | [G&G-200]    | [BS-200]       | [RD-200]        | [RE-200]        | [AV-200]     |
-| 300    | [G&G-300]    | [BS-300]       | [RD-300]        | [RE-300]        | [AV-300]     |
-| 400    | [G&G-400]    | ⚡ DAILY DOUBLE | [RD-400]        | [RE-400]        | [AV-400]     |
-| 500    | [G&G-500]    | [BS-500]       | [RD-500]        | [RE-500]        | [AV-500]     |
+| Points | Glow or Grow? | Bullet Surgery | Resume Detective | Recruiter's Eye |
+|--------|:---:|:---:|:---:|:---:|
+| 100    | ☐   | ☐   | ☐   | ☐   |
+| 200    | ☐   | ☐   | ☐   | ☐   |
+| 300    | ☐   | ☐   | ☐   | ☐   |
+| 400    | ☐   | ☐   | ☐   | ☐   |
+
+**16 questions total. Final Round replaces the 500 row — see facilitator guide.**
 
 ---
 
 ## Category Descriptions
 
 ### Glow or Grow?
-You'll see a piece of resume feedback or a resume section.
-Classify it as a **Glow** (what's working) or a **Grow** (what needs improvement) — and explain why.
+You'll see a resume section or a piece of feedback.
+Classify it as a **Glow** (what's working) or a **Grow** (what needs to improve) — and explain why.
 Higher point values require you to write the feedback yourself.
 
 ### Bullet Surgery
 You'll see a weak resume bullet.
-Rewrite it using: **Action Verb + Technology + Impact**
+Rewrite it using the formula: **Action Verb + Technology + Impact**
+Higher point values require a complete rebuild, not just a verb swap.
 
 ### Resume Detective
 You'll see a resume section with problems.
 Find and name as many issues as you can.
-More issues found = more points.
+More valid problems found = more points.
 
 ### Recruiter's Eye
-You have 10 seconds to look at a resume section.
-Answer a question about what stands out — or what's missing.
+Think like a recruiter doing a 10-second scan.
+Answer questions about what stands out, what's missing, and how ATS systems affect resume visibility.
 
-### Action Verbs
-Replace the weak verb with a stronger one — then rewrite the full bullet.
+---
+
+## Timer
+
+**60 seconds for every question.**
+
+No exceptions. When time is up, teams reveal simultaneously.
 
 ---
 
 ## How to Play
 
 1. A team picks a category and point value.
-2. The facilitator reads the challenge.
-3. Both teams have [time limit] to write their answer.
+2. Facilitator reads the challenge aloud.
+3. Both teams write their answer — 60 seconds.
 4. Teams reveal simultaneously.
 5. Facilitator awards points using the answer key.
-6. Repeat until the board is cleared or time runs out.
+6. Next team picks.
 
 ---
 
-See `/game/categories/` for the full questions and `/game/answer-key.md` for rubrics.
+## Final Round (replaces the board's 500 row)
+
+After the board is done — or when ~8 minutes remain — the facilitator calls Final Round.
+
+> "Open your own resume. Find your weakest bullet. You have 90 seconds to rewrite it
+> using Action Verb + Technology + Impact. Go."
+
+Teams share their Before → After. Facilitator awards up to 300 bonus points based on improvement.
+
+---
+
+See `/game/categories/` for all questions and `/game/answer-key.md` for rubrics.
