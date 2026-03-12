@@ -47,6 +47,24 @@ export default function QuestionModal({ question, category, teams, onAward, onSk
     return () => clearTimeout(t)
   }, [timeLeft, timerActive])
 
+  // MC: auto-reveal and auto-confirm 2s later when timer runs out
+  useEffect(() => {
+    if (timeLeft !== 0 || !isMC || answerRevealed) return
+    setTimerActive(false)
+    setAnswerRevealed(true)
+    const winners = teams.map((_, i) => i).filter((i) => teamAnswers[i] === question.correctOptionIndex)
+    const autoClose = setTimeout(() => {
+      if (winners.length > 0) {
+        const pts = Math.floor(question.points / winners.length)
+        onAward(winners.map((i) => ({ teamIndex: i, pts })))
+      } else {
+        onSkip()
+      }
+    }, 2000)
+    return () => clearTimeout(autoClose)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeLeft])
+
   const timerPct = (timeLeft / 60) * 100
   const timerColor = timeLeft <= 10 ? '#EF4444' : timeLeft <= 20 ? '#F59E0B' : '#3EB98A'
 
@@ -177,7 +195,7 @@ export default function QuestionModal({ question, category, teams, onAward, onSk
               </div>
             ))}
             <button
-              onClick={() => setAnswerRevealed(true)}
+              onClick={() => { setAnswerRevealed(true); setTimerActive(false) }}
               className="mt-1 text-sm text-primary/70 hover:text-primary transition-colors underline underline-offset-2"
             >
               Reveal Answer
