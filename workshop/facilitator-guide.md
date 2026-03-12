@@ -43,12 +43,11 @@ If 8+ students, 3 teams of 2–3 works. But 2 teams keeps the competition simple
 |---|---|
 | 3 min | Setup + Teams |
 | 4 min | Demo Round |
-| 28 min | Jeopardy Game (16 questions) |
-| 8 min | Final Round (own resume) |
-| 3 min | Share Out + Closing |
-| **46 min** | **Total** |
+| 33 min | Jeopardy Game (16 questions + bonus if needed) |
+| 5 min | Winner + Closing |
+| **45 min** | **Total** |
 
-If the game runs faster than expected, pull questions from `/materials/weak-bullets-bank.md` as bonus rounds.
+If teams finish the board early, pull questions from `/materials/weak-bullets-bank.md` as bonus rounds to fill the remaining game time.
 
 ---
 
@@ -126,26 +125,7 @@ If teams finish the board early, pull from the Weak Bullets Bank for bonus round
 
 ---
 
-## Activity 4 — Final Round (8 min)
-
-When the board is cleared or ~8 minutes remain, call Final Round.
-
-Say:
-
-> "Close everything. Open your resume. Find your weakest bullet — the one you're least
-> proud of. You have 90 seconds to rewrite it using Action Verb + Technology + Impact. Go."
-
-After 90 seconds:
-
-> "Write your Before → After in the chat right now."
-
-Each student posts their Before and After. You read them aloud and award up to 300 bonus points per team based on the improvement (see answer key rubric).
-
-This is the moment where everything they practiced in the game becomes personal.
-
----
-
-## Activity 5 — Share Out + Closing (3 min)
+## Activity 4 — Winner + Closing (5 min)
 
 Announce the winning team.
 

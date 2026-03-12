@@ -170,13 +170,3 @@ Award 100 pts per question answered correctly and specifically (max 300 pts).
 Award 150 pts for identifying the problems clearly.
 Award 250 pts for a rewrite that includes technologies + target role + what the student does.
 
----
-
-## Final Round
-
-**Award up to 300 bonus points based on:**
-- Strong action verb used (100 pts)
-- Technology named (100 pts)
-- Impact or context added (100 pts)
-
-If a team's Before was already decent, judge the improvement relative to where they started.

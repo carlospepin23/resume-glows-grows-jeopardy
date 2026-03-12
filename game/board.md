@@ -9,7 +9,7 @@
 | 300    | ☐   | ☐   | ☐   | ☐   |
 | 400    | ☐   | ☐   | ☐   | ☐   |
 
-**16 questions total. Final Round replaces the 500 row — see facilitator guide.**
+**16 questions total. Use `/materials/weak-bullets-bank.md` for bonus rounds if time allows.**
 
 ---
 
@@ -52,17 +52,6 @@ No exceptions. When time is up, teams reveal simultaneously.
 4. Teams reveal simultaneously.
 5. Facilitator awards points using the answer key.
 6. Next team picks.
-
----
-
-## Final Round (replaces the board's 500 row)
-
-After the board is done — or when ~8 minutes remain — the facilitator calls Final Round.
-
-> "Open your own resume. Find your weakest bullet. You have 90 seconds to rewrite it
-> using Action Verb + Technology + Impact. Go."
-
-Teams share their Before → After. Facilitator awards up to 300 bonus points based on improvement.
 
 ---
 
