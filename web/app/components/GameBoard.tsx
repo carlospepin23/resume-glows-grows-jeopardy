@@ -14,6 +14,15 @@ type GamePhase = 'setup' | 'playing' | 'finished'
 
 const POINT_VALUES = [100, 200, 300, 400]
 
+export const TEAM_COLORS = [
+  '#3B82F6', // blue
+  '#F59E0B', // amber
+  '#EF4444', // red
+  '#8B5CF6', // violet
+  '#EC4899', // pink
+  '#10B981', // emerald
+]
+
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   sun: <Sun size={22} />,
   scissors: <Scissors size={22} />,
@@ -29,17 +38,20 @@ export default function GameBoard() {
   const [phase, setPhase] = useState<GamePhase>('setup')
   const [teamCount, setTeamCount] = useState(3)
   const [teams, setTeams] = useState<Team[]>(makeTeams(3))
-  const [answered, setAnswered] = useState<Set<string>>(new Set())
+  // value: winning team index, or -1 for skip/split
+  const [answeredBy, setAnsweredBy] = useState<Record<string, number>>({})
   const [activeQuestion, setActiveQuestion] = useState<Question | null>(null)
   const [activeCategory, setActiveCategory] = useState<Category | null>(null)
+  const [readOnlyModal, setReadOnlyModal] = useState(false)
 
   const totalQuestions = categories.reduce((sum, cat) => sum + cat.questions.length, 0)
+  const answeredCount = Object.keys(answeredBy).length
 
   useEffect(() => {
-    if (answered.size === totalQuestions && phase === 'playing') {
+    if (answeredCount === totalQuestions && phase === 'playing') {
       setPhase('finished')
     }
-  }, [answered, totalQuestions, phase])
+  }, [answeredCount, totalQuestions, phase])
 
   function changeTeamCount(delta: number) {
     const next = Math.min(6, Math.max(2, teamCount + delta))
@@ -59,14 +71,15 @@ export default function GameBoard() {
   }
 
   function openQuestion(question: Question, category: Category) {
-    if (answered.has(question.id)) return
     setActiveQuestion(question)
     setActiveCategory(category)
+    setReadOnlyModal(question.id in answeredBy)
   }
 
   function closeModal() {
     setActiveQuestion(null)
     setActiveCategory(null)
+    setReadOnlyModal(false)
   }
 
   function awardPoints(awards: Award[]) {
@@ -78,20 +91,22 @@ export default function GameBoard() {
       }
       return next
     })
-    setAnswered((prev) => new Set(prev).add(activeQuestion.id))
+    const winnerIndex = awards.length === 1 ? awards[0].teamIndex : -1
+    setAnsweredBy((prev) => ({ ...prev, [activeQuestion.id]: winnerIndex }))
     closeModal()
   }
 
   function skipQuestion() {
     if (!activeQuestion) return
-    setAnswered((prev) => new Set(prev).add(activeQuestion.id))
+    setAnsweredBy((prev) => ({ ...prev, [activeQuestion.id]: -1 }))
     closeModal()
   }
 
   function resetGame() {
     setPhase('setup')
     setTeams(makeTeams(teamCount))
-    setAnswered(new Set())
+    setAnsweredBy({})
+    setReadOnlyModal(false)
   }
 
   // ─── Setup ────────────────────────────────────────────────────────────────
@@ -135,7 +150,10 @@ export default function GameBoard() {
               <label className="text-slate-400 text-xs uppercase tracking-widest block">Team Names</label>
               {teams.map((team, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <span className="text-slate-600 text-xs w-4 text-right shrink-0">{i + 1}</span>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: TEAM_COLORS[i] }}
+                  />
                   <input
                     type="text"
                     value={team.name}
@@ -201,8 +219,6 @@ export default function GameBoard() {
   }
 
   // ─── Board ─────────────────────────────────────────────────────────────────
-  const answeredCount = answered.size
-
   return (
     <div className="min-h-screen bg-slate-950 p-4 pb-8">
 
@@ -211,6 +227,12 @@ export default function GameBoard() {
         <p className="text-slate-600 text-xs uppercase tracking-widest shrink-0">CodePath CiT</p>
         <div className="flex-1 h-px bg-slate-800" />
         <p className="text-slate-600 text-xs tabular-nums shrink-0">{answeredCount}/{totalQuestions} played</p>
+        <button
+          onClick={() => setPhase('finished')}
+          className="text-xs text-slate-600 hover:text-red-400 border border-slate-800 hover:border-red-900/60 rounded-lg px-3 py-1 transition-colors"
+        >
+          Finish
+        </button>
       </div>
 
       {/* Score Panel */}
@@ -219,9 +241,13 @@ export default function GameBoard() {
           <div
             key={i}
             className="bg-slate-900 border border-slate-800 rounded-xl px-5 py-2.5 text-center min-w-[100px]"
+            style={{ borderColor: TEAM_COLORS[i] + '30' }}
           >
-            <div className="text-slate-500 text-xs truncate max-w-[120px]">{team.name}</div>
-            <div className={`text-lg font-bold tabular-nums ${team.score < 0 ? 'text-red-400' : 'text-primary'}`}>
+            <div className="flex items-center justify-center gap-1.5 mb-0.5">
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: TEAM_COLORS[i] }} />
+              <div className="text-slate-400 text-xs truncate max-w-[110px]">{team.name}</div>
+            </div>
+            <div className="text-lg font-bold tabular-nums" style={{ color: team.score < 0 ? '#EF4444' : TEAM_COLORS[i] }}>
               {team.score}
             </div>
           </div>
@@ -247,23 +273,37 @@ export default function GameBoard() {
           categories.map((cat) => {
             const question = cat.questions.find((q) => q.points === points)
             if (!question) return null
-            const isAnswered = answered.has(question.id)
+            const isAnswered = question.id in answeredBy
+            const winnerIdx = answeredBy[question.id] ?? -1
+            const teamColor = isAnswered && winnerIdx >= 0 ? TEAM_COLORS[winnerIdx] : null
             const isMC = question.type === 'multiple-choice'
 
             return (
               <button
                 key={`${cat.key}-${points}`}
                 onClick={() => openQuestion(question, cat)}
-                disabled={isAnswered}
                 className={[
-                  'rounded-xl transition-all duration-100 min-h-[80px] flex flex-col items-center justify-center gap-1',
+                  'rounded-xl transition-all duration-100 min-h-[80px] flex flex-col items-center justify-center gap-1 border',
                   isAnswered
-                    ? 'bg-slate-900/40 border border-slate-900 cursor-not-allowed'
-                    : 'bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-primary/50 cursor-pointer hover:scale-[1.02] active:scale-100',
+                    ? 'bg-slate-900/40 cursor-pointer hover:bg-slate-800/40'
+                    : 'bg-slate-800 hover:bg-slate-700 border-slate-700 hover:border-primary/50 cursor-pointer hover:scale-[1.02] active:scale-100',
                 ].join(' ')}
+                style={teamColor ? { borderColor: teamColor + '55' } : isAnswered ? { borderColor: '#0f172a' } : {}}
               >
                 {isAnswered ? (
-                  <span className="text-slate-700 text-lg">--</span>
+                  <>
+                    <span
+                      className="font-bold text-xl tabular-nums line-through"
+                      style={{ color: teamColor ?? '#334155' }}
+                    >
+                      ${points}
+                    </span>
+                    {teamColor && (
+                      <span className="text-xs font-medium" style={{ color: teamColor }}>
+                        {teams[winnerIdx]?.name}
+                      </span>
+                    )}
+                  </>
                 ) : (
                   <>
                     <span className="text-white font-bold text-xl tabular-nums">${points}</span>
@@ -284,6 +324,7 @@ export default function GameBoard() {
           question={activeQuestion}
           category={activeCategory}
           teams={teams}
+          readOnly={readOnlyModal}
           onAward={awardPoints}
           onSkip={skipQuestion}
           onClose={closeModal}
